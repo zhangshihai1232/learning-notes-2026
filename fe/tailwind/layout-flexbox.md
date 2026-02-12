@@ -63,11 +63,11 @@ Flexbox（弹性盒子）是一种一维布局模型，用于在容器中分配�
 
 ### 属性速查
 
-| 类名 | CSS | 说明 |
-|------|-----|------|
-| `flex-row` | `flex-direction: row` | 水平排列，从左到右 |
-| `flex-row-reverse` | `flex-direction: row-reverse` | 水平排列，从右到左 |
-| `flex-col` | `flex-direction: column` | 垂直排列，从上到下 |
+| 类名                 | CSS                              | 说明        |
+| ------------------ | -------------------------------- | --------- |
+| `flex-row`         | `flex-direction: row`            | 水平排列，从左到右 |
+| `flex-row-reverse` | `flex-direction: row-reverse`    | 水平排列，从右到左 |
+| `flex-col`         | `flex-direction: column`         | 垂直排列，从上到下 |
 | `flex-col-reverse` | `flex-direction: column-reverse` | 垂直排列，从下到上 |
 
 > 官方文档: [Flex Direction](https://tailwindcss.com/docs/flex-direction)
@@ -82,6 +82,49 @@ Flexbox（弹性盒子）是一种一维布局模型，用于在容器中分配�
 </div>
 
 <!-- 效果: [1] [2] [3] -->
+```
+
+- gap-4：代表横向和纵向都是4 既：1rem = 16px
+	- --spacing
+		- 默认的：--spacing: 0.25rem，即：4px
+		- 如果theme中这是，就使用定义的
+	- 实际的计算： `calc(var(--spacing) * <value>)`
+
+这样其实不同的内容宽度不一致：由于仅限定了padding，未限定外边距，字体的宽度决定整体的宽度
+```html
+<div class="flex flex-row flex-wrap gap-4">
+	<div class="bg-red-500 p-4">1</div>
+	<div class="bg-blue-500 p-4">2</div>
+	<div class="bg-green-500 p-4">3</div>
+	<div class="bg-red-500 p-4">1</div>
+</div>
+```
+
+
+宽度问题：
+1. 固定宽度：w-1/3
+2. 根据列数设置宽度：w-[calc(33.333%-1rem)]
+3. 使用grid设置宽度
+```jsx
+<div class="grid grid-cols-3 gap-4">
+  <div class="bg-red-500 p-4">1</div>
+  <div class="bg-blue-500 p-4">2</div>
+  <div class="bg-green-500 p-4">3</div>
+  {/* ... */}
+</div>
+```
+4. 使用：flex-grow 让元素平分
+```jsx
+<div class="flex flex-row flex-wrap gap-4">
+  <div class="bg-red-500 p-4 flex-1">1</div>
+  <div class="bg-blue-500 p-4 flex-1">2</div>
+  <div class="bg-green-500 p-4 flex-1">3</div>
+  {/* ... */}
+</div>
+```
+5. 设置最小宽度：
+```jsx
+<div class="bg-red-500 p-4 min-w-[100px]">1</div>
 ```
 
 ### flex-row-reverse - 水平从右到左
@@ -156,11 +199,11 @@ Flexbox（弹性盒子）是一种一维布局模型，用于在容器中分配�
 
 ### 属性速查
 
-| 类名 | CSS | 说明 |
-|------|-----|------|
-| `flex-nowrap` | `flex-wrap: nowrap` | 不换行（默认） |
-| `flex-wrap` | `flex-wrap: wrap` | 换行 |
-| `flex-wrap-reverse` | `flex-wrap: wrap-reverse` | 反向换行 |
+| 类名                  | CSS                       | 说明      |
+| ------------------- | ------------------------- | ------- |
+| `flex-nowrap`       | `flex-wrap: nowrap`       | 不换行（默认） |
+| `flex-wrap`         | `flex-wrap: wrap`         | 换行      |
+| `flex-wrap-reverse` | `flex-wrap: wrap-reverse` | 反向换行    |
 
 > 官方文档: [Flex Wrap](https://tailwindcss.com/docs/flex-wrap)
 
